@@ -1,4 +1,4 @@
-FROM rocker/shiny-verse:4.5.1
+FROM rocker/shiny-verse:4.6.2
 
 # set environment variables
 ENV SHINY_LOG_STDERR=1
@@ -17,7 +17,7 @@ RUN apt-get update -y && apt-get install -y \
 WORKDIR /srv/shiny-server/
 
 # install r packages
-ENV RENV_VERSION=1.1.5
+ENV RENV_VERSION=1.3.1
 ENV RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.rstudio.com/cran/latest
 RUN R -e "install.packages('remotes', repos = c(RSPM = 'https://packagemanager.rstudio.com/cran/latest'))"
 RUN R -e "install.packages('attachment', repos = c(RSPM = 'https://packagemanager.rstudio.com/cran/latest'))"
